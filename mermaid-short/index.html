@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>What If You Built a Mermaid?!</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+  canvas#gl { display: block; position: absolute; inset: 0; }
+  canvas#fx { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+  #cap {
+    position: absolute; left: 48px; right: 48px; top: 920px; text-align: center; z-index: 8;
+    font: 900 48px/1.08 'Cap', sans-serif; color: #fff; text-transform: uppercase; letter-spacing: 0.5px;
+    text-shadow: 0 3px 0 rgba(0,0,0,.95), 0 -2px 0 rgba(0,0,0,.85), 2px 0 0 rgba(0,0,0,.85), -2px 0 0 rgba(0,0,0,.85), 0 6px 18px rgba(0,0,0,.9);
+    transform-origin: center center;
+  }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 10; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 9; }
+  #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx" width="720" height="1280"></canvas>
+  <div id="flash"></div>
+  <div id="fade"></div>
+  <div id="cap"></div>
+</div>
+<div id="hud"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

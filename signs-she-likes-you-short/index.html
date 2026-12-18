@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>5 Psychological Signs She Secretly Likes You</title>
+<style>
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Cap'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; }
+  canvas#gl { display: block; position: absolute; inset: 0; }
+  canvas#fx { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+  #cap {
+    position: absolute; left: 56px; right: 56px; top: 878px; z-index: 8;
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 18px;
+    font: 900 42px/1.15 'Cap', sans-serif; text-transform: uppercase; letter-spacing: 0.4px;
+    text-align: center; pointer-events: none;
+  }
+  #cap .w {
+    display: inline-block;
+    padding: 0 2px;
+    color: #FFFFFF;
+    text-shadow:
+      0 3px 0 rgba(0,0,0,0.96),
+      0 -2px 0 rgba(0,0,0,0.9),
+      2px 0 0 rgba(0,0,0,0.9),
+      -2px 0 0 rgba(0,0,0,0.9),
+      0 7px 20px rgba(0,0,0,0.92);
+    transform-origin: center center;
+  }
+  #cap .w.yellow { color: #FFD60A; }
+  #cap .w.cyan { color: #00E5FF; }
+  #cap .w.red { color: #FF4D6D; }
+  #cap .w.dim { opacity: 0.48; }
+  #fade { position: absolute; inset: 0; background: #0e0c0a; opacity: 0; pointer-events: none; z-index: 10; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 9; }
+  #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx" width="720" height="1280"></canvas>
+  <div id="flash"></div>
+  <div id="fade"></div>
+  <div id="cap"></div>
+</div>
+<div id="hud"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
